@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance</title>
+
+<link rel="stylesheet" href="Attendance.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Worker Attendance</h1>
+
+<form id="attendanceForm">
+
+<label>Employee ID</label>
+<input type="text" id="empId" placeholder="Enter Employee ID" required>
+
+<label>Worker Name</label>
+<input type="text" id="workerName" placeholder="Enter Worker Name" required>
+
+<label>Date</label>
+<input type="date" id="date" required>
+
+<label>Punch In Time</label>
+<input type="time" id="punchIn">
+
+<label>Punch Out Time</label>
+<input type="time" id="punchOut">
+
+<button type="button" onclick="punchIn()">Punch In</button>
+
+<button type="button" onclick="punchOut()">Punch Out</button>
+
+</form>
+
+<h2>Today's Attendance</h2>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Employee ID</th>
+<th>Name</th>
+<th>Date</th>
+<th>Punch In</th>
+<th>Punch Out</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody id="attendanceTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="Attendance.js"></script>
+
+</body>
+</html>

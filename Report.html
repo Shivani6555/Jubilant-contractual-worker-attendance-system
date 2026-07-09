@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Reports</title>
+
+<link rel="stylesheet" href="Report.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Attendance Reports</h1>
+
+<input type="text" id="search" placeholder="Search by Employee Name">
+
+<table id="reportTable">
+
+<thead>
+
+<tr>
+<th>Employee ID</th>
+<th>Worker Name</th>
+<th>Date</th>
+<th>Punch In</th>
+<th>Punch Out</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>EMP1001</td>
+<td>Rahul Kumar</td>
+<td>10-07-2026</td>
+<td>09:00 AM</td>
+<td>06:00 PM</td>
+<td>Present</td>
+</tr>
+
+<tr>
+<td>EMP1002</td>
+<td>Aman Singh</td>
+<td>10-07-2026</td>
+<td>09:20 AM</td>
+<td>06:10 PM</td>
+<td>Late</td>
+</tr>
+
+<tr>
+<td>EMP1003</td>
+<td>Ansh Singh</td>
+<td>10-07-2026</td>
+<td>09:20 AM</td>
+<td>06:10 PM</td>
+<td>Late</td>
+</tr>
+
+<tr>
+<td>EMP1004</td>
+<td>Harsh Pandey</td>
+<td>10-07-2026</td>
+<td>09:00 AM</td>
+<td>06:00 PM</td>
+<td>Present</td>
+</tr>
+
+<tr>
+<td>EMP1005</td>
+<td>Shivani Pandey</td>
+<td>10-07-2026</td>
+<td>09:45AM</td>
+<td>06:20PM</td>
+<td>Late</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<div class="buttons">
+
+<button onclick="printReport()">Print Report</button>
+
+</div>
+
+</div>
+
+<script src="Report.js"></script>
+
+</body>
+</html>
