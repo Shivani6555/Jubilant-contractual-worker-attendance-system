@@ -1,19 +1,46 @@
 // Auto Generate Employee ID
+function generateEmployeeId() {
+    let random = Math.floor(Math.random() * 9000) + 1000;
+    document.getElementById("employee_id").value = "EMP" + random;
+}
 
-let random = Math.floor(Math.random()*9000)+1000;
+// Generate ID when page loads
+generateEmployeeId();
 
-document.getElementById("empid").value = "EMP" + random;
+// Form Submit
+document.getElementById("workerForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
 
-// Save Button
+    const data = {
+        employee_id: document.getElementById("employee_id").value,
+        worker_name: document.getElementById("worker_name").value,
+        father_name: document.getElementById("father_name").value,
+        phone: document.getElementById("phone").value,
+        aadhar: document.getElementById("aadhaar").value,
+        designation: document.getElementById("designation").value,
+        department: document.getElementById("department").value,
+        site_name: document.getElementById("site_name").value,
+        joining_date: document.getElementById("joining_date").value,
+        photo: document.getElementById("photo").value
+    };
 
-document.getElementById("workerForm").addEventListener("submit",function(e){
+    try {
+        const response = await fetch("http://localhost:3000/add-worker", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
 
-e.preventDefault();
+        const result = await response.text();
+        alert(result);
 
-alert("Worker Added Successfully!");
+        document.getElementById("workerForm").reset();
+        generateEmployeeId();
 
-this.reset();
-
-document.getElementById("empid").value="EMP"+(Math.floor(Math.random()*9000)+1000);
-
+    } catch (error) {
+        console.error(error);
+        alert("Error! Worker data save nahi hua.");
+    }
 });
