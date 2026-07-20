@@ -1,77 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manage Workers</title>
 
-<link rel="stylesheet" href="manage-workers.css">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Workers</title>
+
+    <link rel="stylesheet" href="manage-workers.css">
+
 </head>
+
 <body>
 
 <div class="container">
 
-<h1>Manage Workers</h1>
+    <h1>Manage Workers</h1>
 
-<input type="text" id="search" placeholder="Search Worker...">
+    <!-- Search Box -->
+    <div class="search-box">
 
-<table>
+        <input
+            type="text"
+            id="search"
+            placeholder="Search Worker by Name..."
+        >
 
-<thead>
+    </div>
 
-<tr>
-<th>Employee ID</th>
-<th>Name</th>
-<th>Phone</th>
-<th>Department</th>
-<th>Action</th>
-</tr>
+    <!-- Worker Table -->
 
-</thead>
+    <table id="workerTable">
 
-<tbody id="workerTable">
+        <thead>
 
-<tr>
+            <tr>
 
-<td>EMP1001</td>
-<td>Rahul Kumar</td>
-<td>9876543210</td>
-<td>Civil</td>
+                <th>Employee ID</th>
+                <th>Worker Name</th>
+                <th>Status</th>
+                <th>Working Hours</th>
+                <th>Actions</th>
 
-<td>
+            </tr>
 
-<button class="edit">Edit</button>
+        </thead>
 
-<button class="delete">Delete</button>
+        <tbody id="manageWorkerBody">
 
-</td>
+            <!-- Database Data Will Load Here -->
 
-</tr>
+        </tbody>
 
-<tr>
-
-<td>EMP1002</td>
-<td>Aman Singh</td>
-<td>9123456789</td>
-<td>Electrical</td>
-
-<td>
-
-<button class="edit">Edit</button>
-
-<button class="delete">Delete</button>
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
+    </table>
 
 </div>
 
 <script src="manage-workers.js"></script>
 
 </body>
+
 </html>
