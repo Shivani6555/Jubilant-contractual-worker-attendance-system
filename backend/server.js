@@ -18,17 +18,45 @@ app.get("/", (req, res) => {
 
 
 // =========================
-// GET ALL WORKERS
+// GET ALL WORKERS WITH ATTENDANCE
 // =========================
+
 app.get("/workers", (req, res) => {
 
-    const sql = "SELECT * FROM workers";
+    const sql = `
 
-    db.query(sql, (err, result) => {
+    SELECT
+        w.id,
+        w.employee_id,
+        w.worker_name,
+        w.phone,
+        w.designation,
+        w.department,
 
-        if (err) {
+        IFNULL(a.status,'Absent') AS status,
+
+        IFNULL(
+            TIMESTAMPDIFF(HOUR,a.punch_in,a.punch_out),
+            0
+        ) AS working_hours
+
+    FROM workers w
+
+    LEFT JOIN attendance a
+
+    ON w.employee_id = a.employee_id
+    AND DATE(a.attendance_date)=CURDATE();
+
+    `;
+
+    db.query(sql,(err,result)=>{
+
+        if(err){
+
             console.log(err);
+
             return res.status(500).json(err);
+
         }
 
         res.json(result);
@@ -36,7 +64,6 @@ app.get("/workers", (req, res) => {
     });
 
 });
-
 
 // =========================
 // ADD WORKER
@@ -240,6 +267,24 @@ app.get("/attendance-report", (req, res) => {
 
 }
     db.query(sql, values, (err, result) => {
+
+        if (err) {
+            console.log(err);
+            return res.status(500).json(err);
+        }
+
+        res.json(result);
+
+    });
+
+});
+
+// =========================
+// GET ATTENDANCE
+// =========================
+app.get("/attendance", (req, res) => {
+
+    db.query("SELECT * FROM attendance", (err, result) => {
 
         if (err) {
             console.log(err);

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
 <title>Add Worker</title>
 
 <link rel="stylesheet" href="Add Worker.css">
@@ -16,41 +17,41 @@
 
 <form id="workerForm">
 
-<label>Employee ID</label>
-<input type="text" id="empid" readonly>
+    <label>Employee ID</label>
+    <input type="text" id="employee_id" readonly>
 
-<label>Worker Name</label>
-<input type="text" placeholder="Enter Worker Name" required>
+    <label>Worker Name</label>
+    <input type="text" id="worker_name" required>
 
-<label>Father Name</label>
-<input type="text" placeholder="Enter Father Name" required>
+    <label>Father Name</label>
+    <input type="text" id="father_name" required>
 
-<label>Phone Number</label>
-<input type="tel" placeholder="Enter Phone Number" required>
+    <label>Phone Number</label>
+    <input type="text" id="phone" required>
 
-<label>Aadhar Number</label>
-<input type="text" maxlength="12" placeholder="Enter Aadhar Number" required>
+    <label>Aadhaar Number</label>
+    <input type="text" id="aadhaar" required>
 
-<label>Designation</label>
-<input type="text" placeholder="Enter Designation">
+    <label>Designation</label>
+    <input type="text" id="designation" required>
 
-<label>Department</label>
-<input type="text" placeholder="Enter Department">
+    <label>Department</label>
+    <input type="text" id="department" required>
 
-<label>Site Name</label>
-<input type="text" placeholder="Construction Site Name">
+    <label>Site Name</label>
+    <input type="text" id="site_name" required>
 
-<label>Joining Date</label>
-<input type="date">
+    <label>Joining Date</label>
+    <input type="date" id="joining_date" required>
 
-<label>Upload Photo</label>
-<input type="file" accept="image/*">
+    <label>Photo</label>
+    <input type="file" id="photo">
 
-<button type="submit">Save Worker</button>
+    <br><br>
+
+    <button type="submit">Save Worker</button>
 
 </form>
-
-</div>
 
 <script src="Add Worker.js"></script>
 

@@ -78,70 +78,44 @@ button:hover{
     background:#e68900;
 }
 
-/* ==========================
+/* =========================
    Mobile Responsive
-========================== */
+========================= */
 
-@media (max-width: 768px) {
+@media screen and (max-width:768px){
 
-    body{
-        padding:15px;
-    }
+body{
+    padding:20px;
+}
 
-    .container{
-        width:100%;
-        padding:20px;
-        margin:auto;
-    }
+.container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
 
-    h1{
-        font-size:26px;
-    }
+.login-box{
+    width:100%;
+    max-width:380px;
+    padding:20px;
+}
 
-    input,
-    select,
-    textarea,
-    button{
-        width:100%;
-        font-size:15px;
-    }
+.login-box h2{
+    font-size:22px;
+}
 
-    table{
-        display:block;
-        width:100%;
-        overflow-x:auto;
-        white-space:nowrap;
-    }
+.subtitle{
+    font-size:15px;
+}
 
-    th,
-    td{
-        padding:10px;
-        font-size:14px;
-    }
+input{
+    width:100%;
+    font-size:15px;
+}
 
-    .dashboard-cards{
-        display:flex;
-        flex-direction:column;
-        gap:15px;
-    }
-
-    .card{
-        width:100%;
-    }
-
-    .sidebar{
-        width:100%;
-        height:auto;
-        position:relative;
-    }
-
-    .content{
-        margin-left:0;
-    }
-
-    .btn{
-        width:100%;
-        margin-top:10px;
-    }
+.Login-btn{
+    width:100%;
+}
 
 }

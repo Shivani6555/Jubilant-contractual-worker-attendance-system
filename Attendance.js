@@ -1,42 +1,81 @@
-function punchIn(){
+function punchIn() {
 
-let empId=document.getElementById("empId").value;
-let name=document.getElementById("workerName").value;
-let date=document.getElementById("date").value;
-let inTime=document.getElementById("punchIn").value;
+    const employeeId = document.getElementById("employee_id").value;
+    const workerName = document.getElementById("worker_name").value;
+    const date = document.getElementById("date").value;
+    const punchIn = document.getElementById("punch_in").value;
 
-if(empId==""||name==""||date==""||inTime==""){
-alert("Please fill all fields.");
-return;
+    fetch("http://localhost:3000/punch-in", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            employee_id: employeeId,
+            worker_name: workerName,
+            attendance_date: date,
+            punch_in: punchIn
+        })
+    })
+    .then(res => res.text())
+    .then(msg => {
+        alert(msg);
+        loadAttendance();
+    });
 }
 
-let table=document.getElementById("attendanceTable");
+function punchOut() {
 
-let row=table.insertRow();
+    const employeeId = document.getElementById("employee_id").value;
+    const date = document.getElementById("date").value;
+    const punchOut = document.getElementById("punch_out").value;
 
-row.insertCell(0).innerHTML=empId;
-row.insertCell(1).innerHTML=name;
-row.insertCell(2).innerHTML=date;
-row.insertCell(3).innerHTML=inTime;
-row.insertCell(4).innerHTML="-";
-row.insertCell(5).innerHTML="Present";
+    fetch("http://localhost:3000/punch-out", {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            employee_id: employeeId,
+            attendance_date: date,
+            punch_out: punchOut,
+        })
+    })
+    .then(res => res.text())
+    .then(msg => {
+        alert(msg);
+        loadAttendance();
+    })
+};
+// Load Attendance
+function loadAttendance() {
+
+    fetch("http://localhost:3000/attendance")
+    .then(res => res.json())
+    .then(data => {
+
+        let output = "";
+
+        data.forEach(att => {
+
+            output += `
+            <tr>
+                <td>${att.employee_id}</td>
+                <td>${att.worker_name}</td>
+                <td>${att.attendance_date}</td>
+                <td>${att.punch_in}</td>
+                <td>${att.punch_out || ""}</td>
+                <td>${att.status}</td>
+            </tr>
+            `;
+
+        });
+
+        document.getElementById("attendanceTable").innerHTML = output;
+
+    });
+
 }
 
-function punchOut(){
-
-let outTime=document.getElementById("punchOut").value;
-
-if(outTime==""){
-alert("Enter Punch Out Time");
-return;
-}
-
-let table=document.getElementById("attendanceTable");
-
-let lastRow=table.rows[table.rows.length-1];
-
-if(lastRow){
-lastRow.cells[4].innerHTML=outTime;
-alert("Punch Out Successful");
-}
-}
+// Page Load Hone Par Attendance Show Kare
+loadAttendance();

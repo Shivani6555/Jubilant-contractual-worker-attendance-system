@@ -19,7 +19,7 @@ box-shadow:0 0 10px gray;
 
 h1,h2{
 text-align:center;
-color:#F59E0B;
+color: blue;
 margin-bottom:20px;
 }
 
@@ -42,7 +42,7 @@ margin-top:20px;
 padding:10px 20px;
 border:none;
 border-radius:5px;
-background:#F59E0B;
+background:blue;
 color:white;
 cursor:pointer;
 margin-right:10px;
@@ -55,7 +55,7 @@ border-collapse:collapse;
 }
 
 th{
-background:#F59E0B;
+background:blue;
 color:white;
 padding:10px;
 }
@@ -64,4 +64,23 @@ td{
 border:1px solid #ddd;
 padding:10px;
 text-align:center;
+}
+
+/* =========================
+   Mobile Responsive
+========================= */
+
+@media screen and (max-width:768px){
+
+table{
+    display:block;
+    overflow-x:auto;
+    white-space:nowrap;
+}
+
+.container{
+    width:100%;
+    padding:15px;
+}
+
 }
