@@ -77,3 +77,71 @@ button{
 button:hover{
     background:#e68900;
 }
+
+/* ==========================
+   Mobile Responsive
+========================== */
+
+@media (max-width: 768px) {
+
+    body{
+        padding:15px;
+    }
+
+    .container{
+        width:100%;
+        padding:20px;
+        margin:auto;
+    }
+
+    h1{
+        font-size:26px;
+    }
+
+    input,
+    select,
+    textarea,
+    button{
+        width:100%;
+        font-size:15px;
+    }
+
+    table{
+        display:block;
+        width:100%;
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+
+    th,
+    td{
+        padding:10px;
+        font-size:14px;
+    }
+
+    .dashboard-cards{
+        display:flex;
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .card{
+        width:100%;
+    }
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .content{
+        margin-left:0;
+    }
+
+    .btn{
+        width:100%;
+        margin-top:10px;
+    }
+
+}
